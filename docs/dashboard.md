@@ -7,11 +7,13 @@ Week = Mon–Sun, America/Denver. Channels tracked separately via `utm_source` /
 | Item | State |
 |---|---|
 | Website (preview, noindex) | Live on GitHub Pages |
-| Booking backend (Sheet + emails) | Code ready; **waiting on Nick to deploy the Apps Script web app** |
-| Analytics | Shim ready; **waiting on a GA4 or GoatCounter ID** |
+| Booking backend (Sheet + emails) | **Live**: FormSubmit → Gmail → sync routine → Bookings sheet + customer confirmation |
+| Analytics | **Live**: Abacus counters (`tools/analytics_report.py`); GoatCounter/GA4 optional |
 | Participating providers | 0 confirmed (outreach not started, by decision: demand first) |
 | Ad spend | $0 of $300 (not approved yet) |
 | Prices live on site | Piano tuning $149 · Violin bow rehair $89 (test prices) |
+| Policies | Final defaults published (no DRAFT); see execution log for the decision table |
+| Contact email | nicholas.vanslooten+instrumentcare@gmail.com |
 
 ## Validation targets
 | Target | Goal | Current |

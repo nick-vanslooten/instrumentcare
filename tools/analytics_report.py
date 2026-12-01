@@ -12,12 +12,15 @@ def get(k):
         return 0
 days = int(sys.argv[1]) if len(sys.argv) > 1 else 7
 today = datetime.date.today()
+tot = {"uv": 0, "pv": 0, "fs": 0, "lead": 0}
 print(f"{'date':10} {'visitors':>8} {'pageviews':>9} {'form_starts':>11} {'requests':>8}")
 for i in range(days - 1, -1, -1):
     d = (today - datetime.timedelta(days=i)).strftime("%Y%m%d")
-    print(f"{d:10} {get('uv_'+d):>8} {get('pv_'+d):>9} {get('ev_form_start_'+d):>11} {get('ev_generate_lead_'+d):>8}")
-print("\nAll-time: visitors", get("uv_all"), "| pageviews", get("pv_all"), "| requests", get("ev_generate_lead"),
-      "| piano", get("ev_generate_lead_piano-tuning"), "| bow", get("ev_generate_lead_violin-bow-rehair"))
+    row = {"uv": get('uv_'+d), "pv": get('pv_'+d), "fs": get('ev_form_start_'+d), "lead": get('ev_generate_lead_'+d)}
+    for k in tot: tot[k] += row[k]
+    print(f"{d:10} {row['uv']:>8} {row['pv']:>9} {row['fs']:>11} {row['lead']:>8}")
+print(f"{'total':10} {tot['uv']:>8} {tot['pv']:>9} {tot['fs']:>11} {tot['lead']:>8}")
+print("All-time requests by service: piano", get("ev_generate_lead_piano-tuning"), "| bow", get("ev_generate_lead_violin-bow-rehair"))
 pages = ["home", "piano-tuning-utah-county", "violin-bow-rehair-utah-county", "request", "faq", "policies", "contact", "request-received"]
 print("Pageviews by page:", {p: get("pv_" + p) for p in pages})
 srcs = ["direct", "google", "google-ads", "facebook", "nextdoor", "teacher", "orchestra", "ref-google.com", "ref-facebook.com", "ref-m.facebook.com", "ref-l.facebook.com", "ref-nextdoor.com", "ref-bing.com"]

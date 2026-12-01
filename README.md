@@ -1,8 +1,8 @@
 # InstrumentCare — demand-test website
 
 Static, mobile-first site for a demand-first marketplace experiment: piano tuning and violin bow
-rehairs in Utah County, Utah. Collects **booking requests only — no payment** — and records them
-in a Google Sheet via a free Google Apps Script web app.
+rehairs in Utah County, Utah. Collects **booking requests only — no payment**. Requests go through FormSubmit (free) to Gmail and are
+synced into a Google Sheet; see `docs/operations.md`. A Google Apps Script backend is included as an optional upgrade.
 
 - **Preview:** https://nick-vanslooten.github.io/instrumentcare/ (noindex until approved)
 - **Bookings sheet:** https://docs.google.com/spreadsheets/d/1AVT3sbv7tZXt8tvS04IlIRDSbuf7f0ElKlmzXawsaUI/edit
@@ -17,7 +17,9 @@ in a Google Sheet via a free Google Apps Script web app.
 | `assets/` | CSS + JS (`site.js` form logic & UTM capture, `analytics.js` GA4/GoatCounter shim) |
 | `apps-script/` | Backend `Code.gs` + `SETUP.md` (one-time deploy by Nick) |
 | `tools/test_apps_script.js` | Offline test of the backend with mocked Google services (`node tools/test_apps_script.js`) |
-| `docs/` | `dashboard.md` (weekly metrics), `execution-log.md` |
+| `docs/` | `dashboard.md` (weekly metrics), `execution-log.md`, `operations.md` (request flow, sync routine, analytics) |
+| `tools/sync_formsubmit.py` | Turns FormSubmit emails into sheet rows + customer confirmation emails |
+| `tools/analytics_report.py` | Prints traffic/conversion counters |
 
 ## Change a price
 Edit `config/site.json` → `services.*.price`, run `python3 tools/build.py`, commit, push. Pages, schema.org

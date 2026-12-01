@@ -29,7 +29,7 @@
       if (window.goatcounter && window.goatcounter.count) {
         window.goatcounter.count({ path: 'event/' + name + (params.service ? '/' + params.service : ''), title: name, event: true });
       } else if (cfg.goatcounter_code) { queue.push([name, params]); }
-      hit('ev_' + name); hit('ev_' + name + '_' + day());
+      hit('ev_' + name + '_' + day());
       if (params.service) hit('ev_' + name + '_' + params.service);
       if (name === 'generate_lead') hit('lead_src_' + (params.source || 'direct'));
       if (window.IC_DEBUG) console.log('[icTrack]', name, params);
@@ -54,13 +54,13 @@
   /* page view + first-visit counters */
   (function () {
     var path = location.pathname.replace(/^\/instrumentcare/, '').replace(/index\.html$/, '') || '/';
-    hit('pv_all'); hit('pv_' + day()); hit('pv_' + (path === '/' ? 'home' : path.replace(/\//g, '')));
+    hit('pv_' + day()); hit('pv_' + (path === '/' ? 'home' : path.replace(/\//g, '')));
     var seen = null; try { seen = localStorage.getItem('ic_seen'); } catch (e) {}
     if (!seen) {
       try { localStorage.setItem('ic_seen', day()); } catch (e) {}
       var q = new URLSearchParams(location.search), src = q.get('utm_source') || (q.get('gclid') ? 'google-ads' : '');
       if (!src && document.referrer) { try { src = 'ref-' + new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) {} }
-      hit('uv_all'); hit('uv_' + day()); hit('uvsrc_' + (src || 'direct'));
+      hit('uv_' + day()); hit('uvsrc_' + (src || 'direct'));
     }
   })();
 })();
