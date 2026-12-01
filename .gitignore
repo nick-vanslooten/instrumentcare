@@ -1,0 +1,9 @@
+# Never commit secrets or credentials
+.env
+*.env
+secrets/
+*.pem
+*.key
+credentials*.json
+node_modules/
+.DS_Store

@@ -1,0 +1,3 @@
+# Preview: not yet public. Flip indexable=true in config/site.json when approved.
+User-agent: *
+Disallow: /

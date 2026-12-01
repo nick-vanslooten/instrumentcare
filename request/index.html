@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a Booking | InstrumentCare</title>
+<meta name="description" content="Request piano tuning ($149) or a violin bow rehair ($89) in Utah County. No payment until your appointment is confirmed.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://nick-vanslooten.github.io/instrumentcare/request/">
+<meta property="og:title" content="Request a Booking | InstrumentCare">
+<meta property="og:description" content="Request piano tuning ($149) or a violin bow rehair ($89) in Utah County. No payment until your appointment is confirmed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nick-vanslooten.github.io/instrumentcare/request/">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3a5f'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EIC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/analytics.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-bar">Preview site — not yet public. Requests are real once the booking backend is connected.</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../"><span class="logo-mark">IC</span>InstrumentCare</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../piano-tuning-utah-county/">Piano tuning</a>
+      <a href="../violin-bow-rehair-utah-county/">Bow rehair</a>
+      <a href="../faq/">FAQ</a>
+      <a href="../contact/">Contact</a>
+      <a class="btn small" href="../request/" data-cta="nav">Request a booking</a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="../piano-tuning-utah-county/">Piano tuning — $149</a>
+    <a href="../violin-bow-rehair-utah-county/">Violin bow rehair — $89</a>
+    <a href="../request/">Request a booking</a>
+    <a href="../faq/">FAQ</a>
+    <a href="../policies/">Policies</a>
+    <a href="../contact/">Contact</a>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero"><div class="wrap" style="max-width:720px">
+  <h1>Request a booking</h1>
+  <p class="lead">No payment now. We'll confirm a technician, time and price within 1–2 business days.</p>
+  
+<div class="form-card" id="book">
+<form id="booking-form" novalidate data-form="booking">
+  <fieldset>
+    <legend>1. Service</legend>
+    <div class="choice" role="radiogroup">
+      <label><input type="radio" name="service" value="piano-tuning"  required><span>Piano tuning<span class="sub">$149 per acoustic piano, in your home</span></span></label>
+      <label><input type="radio" name="service" value="violin-bow-rehair" ><span>Bow rehair<span class="sub">$89 per violin bow; viola/cello quoted</span></span></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Where</legend>
+    <label for="zip">ZIP code</label>
+    <input type="text" id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required placeholder="e.g. 84604">
+    <div class="zip-msg" id="zip-msg" aria-live="polite"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. Your instrument</legend>
+    <div data-show-for="piano-tuning">
+      <div class="row2">
+        <div><label for="piano_type">Piano type</label>
+          <select id="piano_type" name="piano_type"><option value="">Choose…</option><option>Upright / console / spinet</option><option>Grand / baby grand</option><option>Not sure</option></select></div>
+        <div><label for="last_tuned">Last tuned</label>
+          <select id="last_tuned" name="last_tuned"><option value="">Choose…</option><option>Within the last year</option><option>1–2 years ago</option><option>2–5 years ago</option><option>More than 5 years ago</option><option>Don't know</option></select></div>
+      </div>
+      <label for="piano_brand">Brand / anything we should know <span class="hint">(optional)</span></label>
+      <input type="text" id="piano_brand" name="piano_brand" placeholder="e.g. Yamaha U1, stairs to the room, sticky keys">
+    </div>
+    <div data-show-for="violin-bow-rehair" hidden>
+      <div class="row2">
+        <div><label for="bow_instrument">Bow for</label>
+          <select id="bow_instrument" name="bow_instrument"><option value="Violin">Violin ($89)</option><option value="Viola">Viola (quoted)</option><option value="Cello">Cello (quoted)</option><option value="Bass">Bass (quoted)</option></select></div>
+        <div><label for="bow_count">Number of bows</label>
+          <select id="bow_count" name="bow_count"><option>1</option><option>2</option><option>3</option><option>4 or more</option></select></div>
+      </div>
+      <label for="bow_notes">Anything about the bow? <span class="hint">(optional)</span></label>
+      <input type="text" id="bow_notes" name="bow_notes" placeholder="e.g. student bow, last rehaired 2 years ago, loose frog">
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>4. Preferred times</legend>
+    <p class="hint" data-show-for="piano-tuning">Pick 2–3 options for the home visit. We'll confirm one of them, or suggest the closest available time.</p>
+    <p class="hint" data-show-for="violin-bow-rehair" hidden>Pick 2–3 options for dropping off your bow. We'll confirm where and when, plus the expected turnaround.</p>
+    
+<div class="window">
+  <div class="window-title">Option 1</div>
+  <div class="row2">
+    <div><label for="w1_date">Date</label><input type="date" id="w1_date" name="w1_date" required></div>
+    <div><label for="w1_time">Time of day</label><select id="w1_time" name="w1_time" required><option value="">Choose…</option><option>Morning (8am–12pm)</option><option>Afternoon (12–4pm)</option><option>Evening (4–7pm)</option><option>Any time that day</option></select></div>
+  </div>
+</div>
+<div class="window">
+  <div class="window-title">Option 2</div>
+  <div class="row2">
+    <div><label for="w2_date">Date</label><input type="date" id="w2_date" name="w2_date" required></div>
+    <div><label for="w2_time">Time of day</label><select id="w2_time" name="w2_time" required><option value="">Choose…</option><option>Morning (8am–12pm)</option><option>Afternoon (12–4pm)</option><option>Evening (4–7pm)</option><option>Any time that day</option></select></div>
+  </div>
+</div>
+<div class="window">
+  <div class="window-title">Option 3 <span class='hint'>(optional)</span></div>
+  <div class="row2">
+    <div><label for="w3_date">Date</label><input type="date" id="w3_date" name="w3_date" ></div>
+    <div><label for="w3_time">Time of day</label><select id="w3_time" name="w3_time" ><option value="">Choose…</option><option>Morning (8am–12pm)</option><option>Afternoon (12–4pm)</option><option>Evening (4–7pm)</option><option>Any time that day</option></select></div>
+  </div>
+</div>
+  </fieldset>
+
+  <fieldset>
+    <legend>5. Contact details</legend>
+    <label for="name">Full name</label>
+    <input type="text" id="name" name="name" autocomplete="name" required>
+    <div class="row2">
+      <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+      <div><label for="phone">Mobile phone</label><input type="tel" id="phone" name="phone" autocomplete="tel" required placeholder="(801) 555-0123"></div>
+    </div>
+    <label for="notes">Notes <span class="hint">(optional)</span></label>
+    <textarea id="notes" name="notes" placeholder="Gate code, best way to reach you, questions…"></textarea>
+    <label for="heard">How did you hear about us? <span class="hint">(optional)</span></label>
+    <select id="heard" name="heard"><option value="">Choose…</option><option>Google search</option><option>Google ad</option><option>Music teacher</option><option>Orchestra / school</option><option>Friend or family</option><option>Facebook / social</option><option>Other</option></select>
+  </fieldset>
+
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <div class="price-box" id="price-box" aria-live="polite">
+    <div>Your price</div>
+    <div class="amount" id="price-amount">—</div>
+    <p class="small" id="price-detail">Choose a service to see the price.</p>
+    <p class="small"><strong>No payment now.</strong> You'll only be charged after we confirm a technician and time and you accept.</p>
+  </div>
+
+  <div class="form-error" id="form-error" role="alert"></div>
+  <button class="btn block" type="submit" id="submit-btn">Request booking — no payment now</button>
+  <p class="consent">By submitting, you agree we may contact you by email, phone or text about this request and share your details with the technician we match you with. See our <a href="../policies/">policies</a>.</p>
+</form>
+</div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>InstrumentCare</h4>
+        <p>A new booking service for piano tuning and violin bow rehairs in Utah County, Utah. Services are performed by independent local technicians. InstrumentCare coordinates booking, scheduling and customer support.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="../piano-tuning-utah-county/">Piano tuning — $149</a></li>
+          <li><a href="../violin-bow-rehair-utah-county/">Violin bow rehair — $89</a></li>
+          <li><a href="../request/">Request a booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="../faq/">FAQ</a></li>
+          <li><a href="../policies/">Policies &amp; terms</a></li>
+          <li><a href="../contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">No payment is taken when you request a booking. You are only charged after a technician and appointment time are confirmed with you. © 2026 InstrumentCare.</p>
+  </div>
+</footer>
+
+</body>
+</html>
