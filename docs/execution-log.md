@@ -54,3 +54,8 @@ Times are America/Denver (MST).
 - A sync routine must be scheduled (docs/operations.md) so requests reach the sheet and customers get confirmations.
 - Gmail filter to keep FormSubmit mail out of Spam. Needs the Gmail web UI (no connector tool for filters).
 - Going public, a domain, and the $300 ad test are Nick's call.
+
+## 2026-11-30 23:55 MT: Site made public (Nick approved, "make the site public")
+- `config/site.json` → `indexable: true`, rebuilt, pushed. Every page now has `robots: index,follow` (the confirmation page `/request-received/` stays `noindex,follow`). The preview banner is gone.
+- `robots.txt` now allows everything and points to `sitemap.xml`. The sitemap lists 7 pages with lastmod dates. Crawlers only read robots.txt at the host root (`nick-vanslooten.github.io/robots.txt`, which returns 404 = allow all), so the project-level file is informational. Submit the sitemap in Search Console.
+- Not done (needs accounts or approval): custom domain, Google Search Console verification + sitemap submission, Google Business Profile (service-area business), Bing Webmaster Tools, $300 ads test.

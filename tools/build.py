@@ -6,7 +6,7 @@ All prices / endpoints / flags live in config/site.json. Run:
 It rewrites the HTML pages at the repo root plus assets/js/config.js.
 No dependencies beyond the Python 3 standard library.
 """
-import json, os, html
+import json, os, html, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,7 +32,7 @@ SLCO_TOWNS = ["Draper","Riverton","Herriman","Bluffdale","South Jordan","Sandy",
 def rel(depth):
     return "./" if depth == 0 else "../" * depth
 
-def page(path, title, desc, body, depth, schema=None, sticky=None, canonical_path=""):
+def page(path, title, desc, body, depth, schema=None, sticky=None, canonical_path="", robots=None):
     r = rel(depth)
     canon = f"{BASE}/{canonical_path}"
     schema_tags = ""
@@ -51,7 +51,7 @@ def page(path, title, desc, body, depth, schema=None, sticky=None, canonical_pat
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="robots" content="{ROBOTS}">
+<meta name="robots" content="{robots or ROBOTS}">
 <link rel="canonical" href="{canon}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -464,7 +464,7 @@ def build():
   </div>
   <p style="margin-top:20px"><a href="{r}">Back to home</a></p>
 </div></section>"""
-    page("request-received/index.html", f"Request Received | {BRAND}", "Your booking request has been received.", body, d, canonical_path="request-received/")
+    page("request-received/index.html", f"Request Received | {BRAND}", "Your booking request has been received.", body, d, canonical_path="request-received/", robots="noindex,follow")
 
     # ---------- FAQ ----------
     faq_schema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -563,7 +563,7 @@ def build():
     # ---------- robots / sitemap ----------
     pages = ["", f"{P['slug']}/", f"{B['slug']}/", "request/", "faq/", "policies/", "contact/"]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        "".join(f"  <url><loc>{BASE}/{p}</loc></url>\n" for p in pages) + "</urlset>\n")
+        "".join(f"  <url><loc>{BASE}/{p}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n" for p in pages) + "</urlset>\n")
     if CFG["indexable"]:
         (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     else:

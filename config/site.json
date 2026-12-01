@@ -2,7 +2,7 @@
   "_comment": "Single source of truth for prices, endpoints and site settings. Edit, then run: python3 tools/build.py",
   "brand": "InstrumentCare",
   "base_url": "https://nick-vanslooten.github.io/instrumentcare",
-  "indexable": false,
+  "indexable": true,
   "contact_email": "nicholas.vanslooten+instrumentcare@gmail.com",
   "form_backend": "formsubmit",
   "form_endpoint": "https://formsubmit.co/ajax/3600dd887abc7ac45f3e0a094363850f",

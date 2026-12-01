@@ -6,7 +6,7 @@ Week = Mon–Sun, America/Denver. Channels tracked separately via `utm_source` /
 ## Status (as of 2026-11-30)
 | Item | State |
 |---|---|
-| Website (preview, noindex) | Live on GitHub Pages |
+| Website | **Public** on GitHub Pages (indexable since 2026-11-30) |
 | Booking backend (Sheet + emails) | **Live**: FormSubmit → Gmail → sync routine → Bookings sheet + customer confirmation |
 | Analytics | **Live**: Abacus counters (`tools/analytics_report.py`); GoatCounter/GA4 optional |
 | Participating providers | 0 confirmed (outreach not started, by decision: demand first) |

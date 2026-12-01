@@ -4,7 +4,7 @@ Static, mobile-first site for a demand-first marketplace experiment: piano tunin
 rehairs in Utah County, Utah. Collects **booking requests only — no payment**. Requests go through FormSubmit (free) to Gmail and are
 synced into a Google Sheet; see `docs/operations.md`. A Google Apps Script backend is included as an optional upgrade.
 
-- **Preview:** https://nick-vanslooten.github.io/instrumentcare/ (noindex until approved)
+- **Live site:** https://nick-vanslooten.github.io/instrumentcare/ (public, indexable since 2026-11-30)
 - **Bookings sheet:** https://docs.google.com/spreadsheets/d/1AVT3sbv7tZXt8tvS04IlIRDSbuf7f0ElKlmzXawsaUI/edit
 - **Provider research** (not in this public repo): Google Sheet "InstrumentCare Provider Database".
 
