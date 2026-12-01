@@ -3,13 +3,20 @@
   "brand": "InstrumentCare",
   "base_url": "https://nick-vanslooten.github.io/instrumentcare",
   "indexable": false,
-  "contact_email": "",
-  "form_endpoint": "",
+  "contact_email": "nicholas.vanslooten+instrumentcare@gmail.com",
+  "form_backend": "formsubmit",
+  "form_endpoint": "https://formsubmit.co/ajax/3600dd887abc7ac45f3e0a094363850f",
   "analytics": {
+    "abacus_namespace": "instrumentcare-nvs",
     "ga4_measurement_id": "",
     "goatcounter_code": ""
   },
   "confirm_within": "1–2 business days",
+  "policy": {
+    "late_cancel_fee_piano": 35,
+    "late_cancel_hours": 24,
+    "redo_days": 7
+  },
   "services": {
     "piano-tuning": {
       "name": "Piano tuning",
@@ -27,7 +34,47 @@
     }
   },
   "coverage": {
-    "utah_county_zips": ["84003","84004","84005","84013","84042","84043","84045","84057","84058","84059","84062","84097","84601","84602","84603","84604","84605","84606","84626","84633","84651","84653","84655","84660","84663","84664"],
-    "south_slco_zips": ["84009","84020","84065","84070","84081","84084","84088","84092","84093","84094","84095","84096"]
+    "utah_county_zips": [
+      "84003",
+      "84004",
+      "84005",
+      "84013",
+      "84042",
+      "84043",
+      "84045",
+      "84057",
+      "84058",
+      "84059",
+      "84062",
+      "84097",
+      "84601",
+      "84602",
+      "84603",
+      "84604",
+      "84605",
+      "84606",
+      "84626",
+      "84633",
+      "84651",
+      "84653",
+      "84655",
+      "84660",
+      "84663",
+      "84664"
+    ],
+    "south_slco_zips": [
+      "84009",
+      "84020",
+      "84065",
+      "84070",
+      "84081",
+      "84084",
+      "84088",
+      "84092",
+      "84093",
+      "84094",
+      "84095",
+      "84096"
+    ]
   }
 }

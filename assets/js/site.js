@@ -13,6 +13,11 @@
     var open = mnav.classList.toggle('open'); tog.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
+  /* ---------- email links assembled in JS (keeps the address away from simple scrapers) ---------- */
+  $$('.js-email').forEach(function (a) {
+    var e = a.getAttribute('data-u') + '@' + a.getAttribute('data-d'); a.href = 'mailto:' + e; a.textContent = e;
+  });
+
   /* ---------- hide sticky CTA while the booking form is on screen ---------- */
   var sticky = $('.sticky-cta'), bookEl = $('#book');
   if (sticky && bookEl && 'IntersectionObserver' in window) {
@@ -53,8 +58,39 @@
   }
 
   /* ---------- POST helper (Apps Script web app; text/plain avoids CORS preflight) ---------- */
+  /* Backends (config/site.json -> form_backend):
+   *  "formsubmit"  : POST JSON to FormSubmit's AJAX endpoint; each request arrives by email and is synced to the
+   *                  Bookings sheet (see docs/operations.md). Request ID is generated here.
+   *  "apps_script" : POST to a Google Apps Script web app that writes the sheet + sends emails itself. */
+  function newRequestId() {
+    var d = new Date(), y = String(d.getFullYear()).slice(2), m = ('0' + (d.getMonth() + 1)).slice(-2), dd = ('0' + d.getDate()).slice(-2);
+    var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = '';
+    for (var i = 0; i < 4; i++) r += a.charAt(Math.floor(Math.random() * a.length));
+    return 'IC-' + y + m + dd + '-' + r;
+  }
+  function isTest(p) { return /\bTEST\b/.test(String(p.name || '')) || /\bTEST\b/.test(String(p.notes || '')); }
   function post(payload) {
     if (!C.formEndpoint) return Promise.resolve({ ok: true, preview: true, id: 'PREVIEW-' + Date.now().toString(36).toUpperCase() });
+    if (C.formBackend === 'formsubmit') {
+      var id = newRequestId(), test = isTest(payload);
+      payload.request_id = id;
+      var body = {
+        _subject: (test ? '[TEST] ' : '') + 'InstrumentCare ' + payload.type + ' ' + id + ': ' + (payload.service_name || '') + (payload.zip ? ' ' + payload.zip : ''),
+        _template: 'table', _captcha: 'false', _replyto: payload.email,
+        'Request ID': id, 'Type': payload.type, 'Service': payload.service_name || '', 'Price quoted': payload.price_quoted || '',
+        'ZIP': payload.zip || '', 'Coverage': payload.coverage || '', 'Name': payload.name, 'Email': payload.email, 'Phone': payload.phone || '',
+        'Instrument': payload.instrument_details || '', 'Window 1': payload.window_1 || '', 'Window 2': payload.window_2 || '', 'Window 3': payload.window_3 || '',
+        'Notes': payload.notes || '', 'Heard about us': payload.heard || '',
+        'Source': [payload.utm_source, payload.utm_medium, payload.utm_campaign].filter(Boolean).join(' / ') || (payload.first_referrer || 'direct'),
+        payload_json: JSON.stringify(payload)
+      };
+      if (payload.website) return Promise.resolve({ ok: true, id: id });   // honeypot: drop silently
+      return fetch(C.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
+          var ok = r.ok && (j.success === true || j.success === 'true');
+          return ok ? { ok: true, id: id } : { ok: false, error: j.message || ('HTTP ' + r.status) };
+        }); });
+    }
     return fetch(C.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), redirect: 'follow' })
       .then(function (r) { return r.json(); });
   }

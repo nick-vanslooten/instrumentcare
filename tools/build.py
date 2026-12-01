@@ -38,7 +38,7 @@ def page(path, title, desc, body, depth, schema=None, sticky=None, canonical_pat
     schema_tags = ""
     for s in (schema or []):
         schema_tags += '<script type="application/ld+json">' + json.dumps(s, ensure_ascii=False) + "</script>\n"
-    preview = "" if CFG["indexable"] else '<div class="preview-bar">Preview site — not yet public. Requests are real once the booking backend is connected.</div>'
+    preview = "" if CFG["indexable"] else '<div class="preview-bar">Preview site — not yet public. Booking requests sent from this site are real.</div>'
     sticky_html = ""
     body_class = ""
     if sticky:
@@ -295,8 +295,8 @@ FAQ = [
  ("How often should a piano be tuned?", "Most home pianos are tuned about once a year; pianos that are played a lot, or are in rooms with big humidity swings, often benefit from twice a year. Your technician can recommend a schedule for your piano."),
  ("How does the bow rehair work?", "After we confirm, we'll tell you where and when to drop off your bow and the expected turnaround, which depends on the technician's schedule. You pick it up (or we arrange a handoff) when it's ready."),
  ("How often does a bow need rehairing?", "It depends on how much you play. Many active players rehair every 6–12 months. Signs it's time include missing or broken hairs, hair that won't hold rosin, or a bow that no longer grips the string well."),
- ("Can I cancel?", "Yes. Cancelling before your booking is confirmed is always free. For confirmed appointments, see our policies page; we'll always tell you the terms before you accept."),
- ("What if I'm not happy, or something gets damaged?", f"Contact us and we'll work with you and the technician to make it right. Our redo, refund and damage terms are on the policies page. {BRAND} is your first point of contact for support."),
+ ("Can I cancel?", "Yes. Cancelling before your booking is confirmed is always free. After confirmation, you can cancel or reschedule free up to 24 hours before the appointment. For piano tunings, a late cancellation (under 24 hours) or a no-show carries a $35 fee to cover the technician's trip. Bow drop-offs have no cancellation fee."),
+ ("What if I'm not happy, or something gets damaged?", f"Tell us within 7 days. We'll arrange a free redo with the same technician, or refund the service if a redo can't be arranged. Damage claims are handled by the technician's business and its insurance, and we help coordinate. {BRAND} is your first point of contact for support. Full terms are on the policies page."),
  ("Do you cover my area?", "We're starting in Utah County and also take requests from southern Salt Lake County. If you're outside those areas, submit a request and we'll check coverage and tell you honestly."),
  ("Do you offer other instruments or services?", "Not yet. We're starting with piano tuning and bow rehairs. If you need something else, send us a note through the contact page; it helps us decide what to add next."),
 ]
@@ -451,7 +451,7 @@ def build():
   <div class="card">
     <h2 style="margin-top:0">What happens next</h2>
     <ol>
-      <li><strong>Check your email.</strong> We send a copy of your request to the email you gave us (check spam if you don't see it).</li>
+      <li><strong>Check your email.</strong> We'll email you a copy of your request (check spam if you don't see it).</li>
       <li><strong>We match a technician.</strong> Within {WITHIN} we'll contact you with an independent local technician, a confirmed time and the final price — or tell you honestly if we can't cover your request.</li>
       <li><strong>You accept or decline.</strong> <strong>Nothing has been charged.</strong> You're only charged after you accept the confirmed booking.</li>
       <li><strong>Service and follow-up.</strong> After the appointment we check in to make sure everything went well.</li>
@@ -479,39 +479,46 @@ def build():
     page("faq/index.html", f"FAQ — Piano Tuning & Bow Rehair Booking | {BRAND}", "How InstrumentCare booking works: who does the work, when you pay, pricing, pitch raises, bow rehairs, cancellations and coverage in Utah County.", body, d, schema=[faq_schema], canonical_path="faq/")
 
     # ---------- POLICIES ----------
-    DT = '<span class="draft-tag">DRAFT</span>'
+    POL = CFG.get("policy", {})
+    FEE = money(POL.get("late_cancel_fee_piano", 35)); HRS = POL.get("late_cancel_hours", 24); RD = POL.get("redo_days", 7)
     body = f"""
 <section class="hero"><div class="wrap" style="max-width:820px">
   <h1>Policies &amp; terms</h1>
-  <p class="hint">Last updated November 30, 2026. Sections marked {DT} are under review and may change before we accept paid bookings.</p>
+  <p class="hint">Last updated November 30, 2026.</p>
 
   <h2>1. What {BRAND} does</h2>
-  <p>{BRAND} is a booking and coordination service. We take your request, match it with an independent local technician, confirm the appointment and price with you, and provide customer support before and after the service.</p>
+  <p>{BRAND} is a booking and coordination service. We take your request, match it with an independent local technician, confirm the appointment and price with you, and provide customer support before and after the service. <strong>{BRAND} is not the service provider</strong> and does not perform repairs or tuning itself.</p>
 
   <h2>2. Independent technicians</h2>
   <p>Services are performed by <strong>independent technicians</strong> who run their own businesses. They are not employees or agents of {BRAND}. The technician is responsible for performing the work and for the quality of their workmanship. We tell you who your technician is when we confirm your booking, and you may decline before you're charged.</p>
 
   <h2>3. Customer support</h2>
-  <p>{BRAND} is your first point of contact for questions, scheduling changes, complaints, refunds and claims. Contact us through the <a href="{r}contact/">contact page</a> or by replying to any of our emails.</p>
+  <p>{BRAND} is your first point of contact for questions, scheduling changes, complaints, refunds and claims. Reach us through the <a href="{r}contact/">contact page</a> or by replying to any of our emails.</p>
 
   <h2>4. Prices and quotes</h2>
-  <p>Our published prices are {PP} for a standard tuning of one acoustic piano in your home and {BP} for a full rehair of one violin bow. Anything extra — a pitch raise, a viola/cello/bass bow, repairs — is quoted to you before the work is done, and you may decline it. Applicable taxes, if any, will be shown before you're charged.</p>
+  <p>Our published prices are {PP} for a standard tuning of one acoustic piano in your home and {BP} for a full rehair of one violin bow. Anything extra, such as a pitch raise, a viola, cello or bass bow, or repairs, is quoted to you before the work is done, and you may decline it.</p>
 
   <h2>5. Payment</h2>
-  <p><strong>Requesting a booking is free and no payment is taken.</strong> You're only charged after we have confirmed a technician and an appointment time with you and you have accepted. We'll tell you how payment works in your confirmation.</p>
+  <p><strong>Requesting a booking is free and no payment is taken.</strong> You're only charged after we have confirmed a technician and an appointment time with you <em>and</em> you have accepted. We'll explain how payment works in your confirmation.</p>
 
-  <h2>6. Cancellations</h2>
-  <p><strong>Before confirmation:</strong> you can cancel any time, at no cost.</p>
-  <div class="draft">{DT}<strong>After confirmation:</strong> Free cancellation or rescheduling up to 24 hours before the appointment, with a full refund of anything paid. Cancellations within 24 hours, or a missed appointment where the technician can't access the piano or bow, may be charged a fee of up to $[XX], which will be stated in your confirmation. If the technician cancels, you get a full refund or a new time — your choice.</div>
+  <h2>6. Cancellations and rescheduling</h2>
+  <ul>
+    <li><strong>Before your booking is confirmed:</strong> cancel any time, free.</li>
+    <li><strong>After confirmation:</strong> cancel or reschedule for free up to {HRS} hours before your appointment. Anything you've paid is refunded in full.</li>
+    <li><strong>Piano tuning, late cancellation or no-show:</strong> if you cancel less than {HRS} hours before the visit, or the technician arrives and can't reach the piano, a {FEE} fee applies to cover the technician's trip. The rest of anything you've paid is refunded.</li>
+    <li><strong>Bow rehair drop-off:</strong> no cancellation fee. If plans change, just tell us before you drop off your bow.</li>
+    <li><strong>If the technician cancels:</strong> you choose a full refund or a new time.</li>
+  </ul>
 
   <h2>7. Satisfaction, redo and refunds</h2>
-  <div class="draft">{DT}If you're not satisfied with the work, tell us within 7 days of the service. We'll arrange for the technician to inspect and correct it at no extra cost. If it can't be fixed, we'll refund the service price in full or in part, depending on the circumstances. Refunds are returned to the original payment method within about 5–10 business days.</div>
+  <p>If you're not happy with the work, tell us within <strong>{RD} days</strong> of the service. We'll arrange for the same technician to correct it at no extra cost. If a redo can't be arranged within a reasonable time, we'll refund what you paid for that service. Refunds go back to your original payment method.</p>
 
   <h2>8. Damage claims</h2>
-  <div class="draft">{DT}If you believe your instrument was damaged during the service, contact us within 7 days with a description and photos. We'll notify the technician and coordinate the claim. The technician who performed the work is responsible for damage caused by their work, including through their own business insurance where they have it. {BRAND} will help you resolve the claim but does not itself insure instruments. Pre-existing conditions, normal wear, and problems caused by the instrument's age or condition (for example, strings that break during tuning because they are old or corroded) aren't treated as damage; the technician will try to tell you about such risks before starting.</div>
+  <p>{BRAND} is not the service provider. If you believe your instrument was damaged during a service, contact us within {RD} days with a description and photos. Damage claims are handled by the independent technician's business, including through their own insurance where they carry it. We'll pass your claim to the technician, share their business details with you, and help coordinate a resolution. {BRAND} does not insure instruments. If the work wasn't performed as described, we'll refund the amount you paid to {BRAND} for that service.</p>
+  <p>Normal wear, pre-existing conditions, and problems caused by an instrument's age or condition aren't treated as damage. One example is old or corroded strings that break during tuning. Technicians try to point out risks like these before starting.</p>
 
   <h2>9. Privacy</h2>
-  <p>We collect the details you enter (name, contact details, ZIP, instrument information, preferred times and notes) plus basic information about how you found the site. We use them only to handle your request, and we share them with the technician we match you with. We don't sell your information. To have your information deleted, contact us.</p>
+  <p>We collect the details you enter (name, contact details, ZIP, instrument information, preferred times and notes) plus basic information about how you found the site. We use them only to handle your request, and we share them with the technician we match you with. We use a few service providers to run the site: a form-processing service, email, Google Sheets, and anonymous page-view counters that use no cookies or personal data. We don't sell your information. To have your information deleted, contact us.</p>
 
   <h2>10. Service area</h2>
   <p>We currently serve Utah County, Utah, and take requests from southern Salt Lake County. Requests from other areas are accepted only if we can confirm coverage.</p>
@@ -520,7 +527,11 @@ def build():
 
     # ---------- CONTACT ----------
     email = CFG.get("contact_email") or ""
-    email_line = f'<p>Email: <a href="mailto:{esc(email)}">{esc(email)}</a></p>' if email else ""
+    if email:
+        u, dom = email.split("@")
+        email_line = f'<p>Email: <a class="js-email" data-u="{esc(u)}" data-d="{esc(dom)}" href="#">{esc(u)} [at] {esc(dom)}</a></p>'
+    else:
+        email_line = ""
     body = f"""
 <section class="hero"><div class="wrap" style="max-width:720px">
   <h1>Contact us</h1>
@@ -560,7 +571,7 @@ def build():
 
     # ---------- JS config ----------
     js_cfg = {
-        "brand": BRAND, "formEndpoint": CFG["form_endpoint"], "analytics": CFG["analytics"],
+        "brand": BRAND, "formEndpoint": CFG["form_endpoint"], "formBackend": CFG.get("form_backend", "apps_script"), "contactEmail": CFG.get("contact_email", ""), "analytics": CFG["analytics"],
         "confirmWithin": WITHIN,
         "services": {k: {"name": v["name"], "price": v["price"], "priceNote": v["price_note"], "addons": v["addons"]} for k, v in S.items()},
         "coverage": CFG["coverage"],
