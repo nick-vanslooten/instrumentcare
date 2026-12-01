@@ -13,6 +13,12 @@
     var open = mnav.classList.toggle('open'); tog.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
+  /* ---------- hide sticky CTA while the booking form is on screen ---------- */
+  var sticky = $('.sticky-cta'), bookEl = $('#book');
+  if (sticky && bookEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { sticky.style.display = es[0].isIntersecting ? 'none' : ''; }, { threshold: 0 }).observe(bookEl);
+  }
+
   /* ---------- attribution (UTM / gclid / referrer), first + last touch ---------- */
   var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'ref'];
   function readStore(k, store) { try { return JSON.parse(store.getItem(k) || 'null'); } catch (e) { return null; } }
